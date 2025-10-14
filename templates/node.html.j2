@@ -757,7 +757,7 @@
                 return;
               }
               const envTypes = {
-                'temperature': { label: 'Temperature', unit: '°C', color: '#FF6B6B' },
+                'temperature': { label: 'Temperature', unit: '{{ meshdata.temperature_unit() }}', color: '#FF6B6B' },
                 'barometric_pressure': { label: 'Pressure', unit: 'hPa', color: '#4ECDC4' },
                 'gas_resistance': { label: 'Air Quality', unit: 'Ω', color: '#45B7D1' },
                 'relative_humidity': { label: 'Humidity', unit: '%', color: '#96CEB4' },

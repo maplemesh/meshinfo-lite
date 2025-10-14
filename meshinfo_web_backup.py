@@ -1145,7 +1145,8 @@ def telemetry():
         telemetry=telemetry,
         utils=utils,
         datetime=datetime.datetime,
-        timestamp=datetime.datetime.now()
+        timestamp=datetime.datetime.now(),
+        meshdata=md
     )
 
 
@@ -1391,6 +1392,7 @@ def serve_static(filename):
             zero_hop_heard=node_page_data['zero_hop_heard'],
             zero_hop_heard_by=node_page_data['zero_hop_heard_by'],
             neighbor_heard_by=node_page_data['neighbor_heard_by'],
+            meshdata=md,
             zero_hop_timeout=node_page_data['zero_hop_timeout'],
             max_distance=node_page_data['max_distance_km'],
             elsewhere_links=node_page_data['elsewhere_links']

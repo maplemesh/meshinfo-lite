@@ -38,6 +38,8 @@ timezone=America/Los_Angeles
 zero_hop_timeout=43200
 telemetry_retention_days = 30
 metrics_average_interval=7200
+# Display temperatures in Fahrenheit instead of Celsius (default: false)
+use_fahrenheit=false
 
 [channels]
 # Comma-separated list of channel names to ignore

@@ -187,7 +187,7 @@
         <td>
           {% if item.temperature is not none %}
           {% if item.temperature is number %}
-          {{ item.temperature | round(2) }}&deg;C
+          {{ meshdata.convert_temperature(item.temperature) | round(2) }}{{ meshdata.temperature_unit() }}
           {% else %}
           {{ item.temperature }}
           {% endif %}

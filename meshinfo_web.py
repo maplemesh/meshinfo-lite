@@ -1307,7 +1307,8 @@ def telemetry():
         telemetry=telemetry,
         utils=utils,
         datetime=datetime.datetime,
-        timestamp=datetime.datetime.now()
+        timestamp=datetime.datetime.now(),
+        meshdata=md
     )
 
 @app.route('/traceroutes.html')
@@ -1557,11 +1558,16 @@ def serve_static(filename):
         match = re.match(nodep, filename)
         node_hex = match.group(1)
 
+        # Get meshdata instance
+        md = get_meshdata()
+        if not md:
+            abort(503, description="Database connection unavailable")
+
         # Get nodes once and reuse them
         nodes = get_cached_nodes()
         if not nodes:
             abort(503, description="Database connection unavailable")
-        
+
         # Check if node exists first
         if node_hex not in nodes:
             abort(404)
@@ -1592,6 +1598,7 @@ def serve_static(filename):
             zero_hop_heard=node_page_data['zero_hop_heard'],
             zero_hop_heard_by=node_page_data['zero_hop_heard_by'],
             neighbor_heard_by=node_page_data['neighbor_heard_by'],
+            meshdata=md,
             zero_hop_timeout=node_page_data['zero_hop_timeout'],
             max_distance=node_page_data['max_distance_km'],
             elsewhere_links=node_page_data['elsewhere_links']

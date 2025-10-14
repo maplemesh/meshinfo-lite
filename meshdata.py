@@ -36,6 +36,7 @@ class MeshData:
         self.db = None
         self.db_cache = DatabaseCache(self.config)
         self.debug = config.getboolean("server", "debug", fallback=False)
+        self.use_fahrenheit = config.getboolean("server", "use_fahrenheit", fallback=False)
         self.connect_db()
 
     def __del__(self):
@@ -52,6 +53,18 @@ class MeshData:
 
     def hex_id(self, id):
         return utils.convert_node_id_from_int_to_hex(id)
+
+    def convert_temperature(self, celsius):
+        """Convert temperature from Celsius to Fahrenheit if configured."""
+        if celsius is None:
+            return None
+        if self.use_fahrenheit:
+            return (celsius * 9/5) + 32
+        return celsius
+
+    def temperature_unit(self):
+        """Return the temperature unit symbol based on configuration."""
+        return "°F" if self.use_fahrenheit else "°C"
 
     def unknown(self, id):
         hexid = self.hex_id(id)
@@ -2722,7 +2735,8 @@ VALUES (%s, %s, %s, %s, FROM_UNIXTIME(%s))
         """
         Return environmental telemetry for the given node, ordered by timestamp ascending.
         Each record is a dict with keys: temperature, barometric_pressure, relative_humidity, gas_resistance, voltage, current, ts_created.
-        
+        Temperature values are automatically converted based on use_fahrenheit setting.
+
         Args:
             node_id: The node ID to get telemetry for
             days: Number of days to look back (default 1 for 24 hours)
@@ -2752,6 +2766,9 @@ VALUES (%s, %s, %s, %s, FROM_UNIXTIME(%s))
                 value = row[i]
                 if isinstance(value, datetime.datetime):
                     record[column_names[i]] = int(value.timestamp())
+                elif column_names[i] == 'temperature':
+                    # Convert temperature based on configuration
+                    record[column_names[i]] = self.convert_temperature(value)
                 else:
                     record[column_names[i]] = value
             telemetry.append(record)
