@@ -45,6 +45,6 @@ jobs:
           push: true
           provenance: false
           tags: |
-            ghcr.io/agessaman/meshinfo-lite:latest-amd64
-            ghcr.io/agessaman/meshinfo-lite:${{ steps.version.outputs.version }}-amd64
-            ghcr.io/agessaman/meshinfo-lite:${{ steps.version.outputs.latest_tag }}-amd64 
+            ghcr.io/${{ github.repository }}:latest-amd64
+            ghcr.io/${{ github.repository }}:${{ steps.version.outputs.version }}-amd64
+            ghcr.io/${{ github.repository }}:${{ steps.version.outputs.latest_tag }}-amd64 

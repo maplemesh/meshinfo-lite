@@ -53,8 +53,8 @@ jobs:
           push: true
           provenance: false
           tags: |
-            ghcr.io/agessaman/meshinfo-lite:latest-arm64
-            ghcr.io/agessaman/meshinfo-lite:${{ steps.version.outputs.version }}-arm64
-            ghcr.io/agessaman/meshinfo-lite:${{ steps.version.outputs.latest_tag }}-arm64
+            ghcr.io/${{ github.repository }}:latest-arm64
+            ghcr.io/${{ github.repository }}:${{ steps.version.outputs.version }}-arm64
+            ghcr.io/${{ github.repository }}:${{ steps.version.outputs.latest_tag }}-arm64
           cache-from: type=local,src=/tmp/.buildx-cache
           cache-to: type=local,dest=/tmp/.buildx-cache,mode=max 
